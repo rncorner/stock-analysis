@@ -5,7 +5,10 @@ import pandas as pd
 
 st.set_page_config(page_title="Stock Dashboard", layout="wide")
 query = st.text_input("Enter a ticker or company", "NVDA").upper()
-ticker = yf.Search(query).quotes[0]['symbol']
+try:
+    ticker = yf.Search(query).quotes[0]['symbol']
+except:
+    ticker = query
 st.title(f"{ticker} Stock Dashboard")
 
 data = yf.download(ticker, start="2000-01-01", multi_level_index=False)
