@@ -1,4 +1,4 @@
 streamlit
-yfinanace
+yfinance
 pandas
 altair
