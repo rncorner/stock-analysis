@@ -4,7 +4,8 @@ import altair as alt
 import pandas as pd
 
 st.set_page_config(page_title="Stock Dashboard", layout="wide")
-ticker = st.text_input("Enter a stock ticker", "NVDA").upper()
+query = st.text_input("Enter a ticker or company", "NVDA").upper()
+ticker = yf.Search(query).quotes[0]['symbol']
 st.title(f"{ticker} Stock Dashboard")
 
 data = yf.download(ticker, start="2000-01-01", multi_level_index=False)
